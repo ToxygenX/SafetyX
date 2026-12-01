@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SafetyX"
+version = "0.2.0"
+description = "Runtime safety helpers for CythonX/Megatron: secret scrubbing, Telethon session guards and dangerous-code matching."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "ToxygenX and contributors" }]
+keywords = ["cythonx", "megatron", "telethon", "security", "safety"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/ToxygenX/SafetyX"
+Repository = "https://github.com/ToxygenX/SafetyX"
+Upstream = "https://github.com/ToxygenX/SafetyX"
+
+[tool.setuptools.packages.find]
+include = ["safety*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+safety = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

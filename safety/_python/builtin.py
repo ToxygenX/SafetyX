@@ -1,42 +1,14 @@
+"""Deprecated compatibility shim.
+
+SafetyX 0.1.x returned ``List`` instances from ``KEEP_SAFE().All``.  The
+implementation was broken (``len()`` returned 0, item assignment was a no-op,
+mutating methods were mis-declared as properties).  ``KEEP_SAFE().All`` is now
+a plain :class:`tuple`.
+
+``List`` remains as an alias so that third-party imports of
+``safety._python.builtin.List`` continue to resolve.
 """
-Ignore this Mess
-Just for Trial Purpose...
-"""
 
-import enum
+List = tuple
 
-class List(list):
-    __doc__ = ""
-    
-    @property
-    def __setattr__(self):
-      raise AttributeError("Core Dumped!")
-
-    __setitem__ = {}.__setitem__
-  
-    @property
-    def __len__(self):
-      return [].__len__
-
-    @property
-    def append(self):
-        raise AttributeError("Read only Attribute...")
-
-    @property
-    def pop(self):
-        raise AttributeError("Read only Attribute...")
-
-    @property
-    def clear(self):
-        raise AttributeError("Read only Attribute...")
-
-    @property
-    def extend(self):
-        raise AttributeError("Read only Attribute...")
-
-    @property
-    def insert(self):
-        raise AttributeError("Read only Attribute...")
-
-
-enum._make_class_unpicklable(List)
+__all__ = ["List"]
